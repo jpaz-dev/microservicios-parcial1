@@ -1,0 +1,48 @@
+@host = http://localhost:8080
+
+GET {{host}}/categories HTTP/1.1
+###
+
+GET {{host}}/categories/1 HTTP/1.1
+###
+
+POST {{host}}/categories HTTP/1.1
+Content-Type: application/json
+
+{
+    "name" : "DEPORTIVAS"
+}
+###
+
+PATCH {{host}}/categories/4 HTTP/1.1
+Content-Type: application/json
+
+{
+    "id" : "4",
+    "name" : "DEPORTIVAS"
+}
+###
+
+DELETE {{host}}/categories/4 HTTP/1.1
+###
+
+// EndPoints para las Tareas
+//Lista las tareas
+GET {{host}}/tasks HTTP/1.1
+###
+
+//Inserta una nueva Tarea
+POST {{host}}/tasks HTTP/1.1
+Content-Type: application/json
+
+{
+    "description" : "PRESENTAR EXAMEN PARCIAL",
+    "status": "PENDIENTE",
+    "priority": "ALTA",
+    "finalDate": "2025-11-15",
+    "categoryId": "2"
+}
+###
+
+//Actualiza el contenido de una tarea
+
